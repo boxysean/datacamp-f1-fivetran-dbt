@@ -1,0 +1,12 @@
+.venv/
+target/
+logs/
+*.duckdb
+files/
+__pycache__/
+.user.yml
+dbt_internal_packages/
+runs/
+.venv-dbt/
+# Claude Code worktrees
+.claude/worktrees/

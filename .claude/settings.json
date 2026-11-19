@@ -1,0 +1,5 @@
+{
+  "enabledPlugins": {
+    "fivetran-connector-sdk@fivetran-connector-sdk-ai": true
+  }
+}
