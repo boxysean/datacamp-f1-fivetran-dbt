@@ -381,6 +381,9 @@
   .wrap-slide[data-step="1"] .check { opacity: 1; transform: translateX(-50%) scale(1); }
   .twopart-checks .check { opacity: 0; transform: scale(.5); transition: opacity .35s ease, transform .35s cubic-bezier(.3,1.6,.5,1); }
   .slide:is([data-step="1"], [data-step="2"]) .twopart-checks .check { opacity: 1; transform: none; }
+  #part2-done .duo.twopart > .p1 { opacity: .45; border-color: transparent; box-shadow: none; }
+  #part2-done .duo.twopart > .p2 { border-color: var(--teal); box-shadow: 0 0 0 6px rgba(47,211,196,.12); }
+  #part2-done .twopart-checks .check.c1 { opacity: 1; transform: none; }
   .duo ul { list-style: none; margin-top: 16px; }
   .duo li { font-size: 32px; line-height: 1.5; }
   .duo .p a { color: var(--teal); text-decoration: none; border-bottom: 2px solid var(--teal); font-size: 34px; }
@@ -852,6 +855,17 @@
     <div class="twopart-checks"><div class="check">✓</div><div></div></div>
   </section>
 
+  <!-- Both parts done: opens where part2-intro ended (Part 1 checked, Part 2 highlighted); one press checks Part 2. The script moves it after prod-dbt. -->
+  <section class="slide" id="part2-done" data-builds="1" data-notes="And that's Part 2: the same connector and the same dbt project, now running every day in Fivetran and dbt platform. Both parts done: built on my laptop, then made to run on its own.">
+    <div class="kicker">The setup</div>
+    <h2>Two parts</h2>
+    <div class="duo twopart">
+      <div class="p1"><div class="n">Part 1</div><div class="p">Build the data pipeline</div><ul><li>Check the data</li><li>Predict the winner</li></ul></div>
+      <div class="p2"><div class="n">Part 2</div><div class="p">Make it run every day</div><ul><li>So I don't rebuild my notebook every time</li></ul></div>
+    </div>
+    <div class="twopart-checks"><div class="check c1">✓</div><div class="check c2">✓</div></div>
+  </section>
+
   <!-- Part 2 demo links: replace the two hrefs below with the exact pages to open. -->
   <section class="slide" id="prod-fivetran" data-part="2" data-crumb="0" data-notes="Live demo in the Fivetran UI. The point of this slide: the connector code we built on my laptop goes into the Fivetran platform unchanged, with fivetran deploy. Open the connection: show the sync history, a sync's logs, and the schema and row counts. Then the schedule: it runs every day without me.">
     <h2>Fivetran in production</h2>
@@ -1009,7 +1023,7 @@ SHOWN.forEach(s => {
 });
 
 // Part 2 slides are written in the HTML; move them after the generated Part 1 steps, just before the closing slide.
-["answer", "context-layer", "predict-done", "part2-intro", "prod-fivetran", "prod-dbt"].forEach(id => stage.insertBefore(document.getElementById(id), closing));
+["answer", "context-layer", "predict-done", "part2-intro", "prod-fivetran", "prod-dbt", "part2-done"].forEach(id => stage.insertBefore(document.getElementById(id), closing));
 
 // Any slide with data-crumb gets the breadcrumb strip for its part (data-part, default 1):
 // done steps faded, the current one highlighted, the rest still to come.
