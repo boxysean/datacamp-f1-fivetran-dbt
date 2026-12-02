@@ -463,6 +463,16 @@
   body:hover #help { opacity: .8; }
   #notes { position: fixed; left: 0; right: 0; bottom: 6px; background: rgba(13,15,20,.96); border-top: 1px solid var(--line); padding: 18px 28px 40px; font-size: 20px; line-height: 1.5; color: var(--text); display: none; z-index: 4; max-height: 40vh; overflow: auto; }
   body.show-notes #notes { display: block; }
+  #rotate { display: none; }
+  /* Phones and tablets: swipe or tap to move, no keyboard help, and a nudge to turn a phone sideways */
+  @media (hover: none) and (pointer: coarse) {
+    html, body { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    #help { display: none; }
+    #counter { bottom: calc(16px + env(safe-area-inset-bottom)); }
+  }
+  @media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+    #rotate { display: block; position: fixed; left: 0; right: 0; top: calc(24px + env(safe-area-inset-top)); text-align: center; font-size: 15px; color: var(--muted); letter-spacing: .06em; z-index: 5; }
+  }
   #notes:empty::before { content: "No notes for this slide."; color: var(--muted); }
 
   @media (prefers-reduced-motion: reduce) { .slide.active { animation: none; } }
@@ -962,6 +972,7 @@ connector = Connector(update=update, schema=schema)</pre>
 <div id="notes"></div>
 <div id="progress"></div>
 <div id="counter"></div>
+<div id="rotate">Turn sideways for bigger slides · swipe to move</div>
 <div id="help">← → or space to move · C copies the prompt · N notes · F fullscreen</div>
 
 <script>
@@ -1000,6 +1011,8 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&
 const CRUMBS = ["OpenF1", "Fivetran", "dbt", "Predict"];
 const CRUMB_OF = { "Read OpenF1": 0, "Fivetran": 1, "dbt": 2, "Predict": 3 };
 
+const COPY_HINT = matchMedia("(hover: none) and (pointer: coarse)").matches ? "TAP TO COPY" : "CLICK OR PRESS C TO COPY";
+
 const SHOWN = STEPS.filter(s => !s.hidden);
 SHOWN.forEach(s => {
   const el = document.createElement("section");
@@ -1012,7 +1025,7 @@ SHOWN.forEach(s => {
       ${s.num ? `<div class="step-num">${esc(s.num)}</div>` : ""}
       <div><h2>${esc(s.title).replace("The Charger", '<span class="charger">The Charger</span>')}</h2><div class="skill">${esc(s.skill)}${s.link ? ` <a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.link.replace(/^https?:\/\//, ""))}</a>` : ""}</div></div>
     </div>
-    ${s.prompt ? `<div class="prompt" title="Click to copy"><div class="text">${esc(s.prompt).split("\n").map(l => `<div${l.startsWith("- ") ? ' class="li"' : ""}>${l}\n</div>`).join("")}</div><div class="hint">CLICK OR PRESS C TO COPY</div></div>` : ""}
+    ${s.prompt ? `<div class="prompt" title="Click to copy"><div class="text">${esc(s.prompt).split("\n").map(l => `<div${l.startsWith("- ") ? ' class="li"' : ""}>${l}\n</div>`).join("")}</div><div class="hint">${COPY_HINT}</div></div>` : ""}
     ${s.watch ? `<div class="watch">${s.watch.map(([k, v]) => `<div><b>${esc(k)}</b>${esc(v)}</div>`).join("")}</div>` : ""}
     ${s.fallback ? `<div class="fallback" title="Click to copy"><b>Running behind?</b><span>${esc(s.fallback)}</span></div>` : ""}`;
   el.querySelector(".prompt")?.addEventListener("click", () => copy(el));
@@ -1079,6 +1092,7 @@ function show(n, atEnd = false) {
   history.replaceState(null, "", `#${cur + 1}`);
 }
 
+document.querySelectorAll(".prompt .hint").forEach(h => h.textContent = COPY_HINT);
 document.querySelector("#get-set-up .prompt")?.addEventListener("click", () => copy(document.getElementById("get-set-up")));
 
 async function copy(slide) {
@@ -1093,7 +1107,7 @@ async function copy(slide) {
   }
   box.classList.add("copied");
   box.querySelector(".hint").textContent = "COPIED: PASTE IN THE TERMINAL";
-  setTimeout(() => { box.classList.remove("copied"); box.querySelector(".hint").textContent = "CLICK OR PRESS C TO COPY"; }, 2000);
+  setTimeout(() => { box.classList.remove("copied"); box.querySelector(".hint").textContent = COPY_HINT; }, 2000);
 }
 
 async function copyFallback(slide) {
@@ -1118,6 +1132,26 @@ document.addEventListener("keydown", e => {
     if (target) show(slides.indexOf(target));
   }
 });
+
+// Touch: swipe left/right to move, or tap the right side of the screen to go forward and the left edge to go back.
+// Taps on links and copyable prompts do their own thing.
+let touch = null;
+const vpEl = document.getElementById("viewport");
+vpEl.addEventListener("touchstart", e => {
+  touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+}, { passive: true });
+vpEl.addEventListener("touchend", e => {
+  if (!touch) return;
+  const t = e.changedTouches[0];
+  const dx = t.clientX - touch.x, dy = t.clientY - touch.y;
+  touch = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); return; }
+  if (Math.abs(dx) > 10 || Math.abs(dy) > 10) return;
+  if (e.target.closest("a, .prompt, .fallback, button")) return;
+  e.preventDefault();
+  t.clientX < innerWidth / 4 ? prev() : next();
+});
+addEventListener("hashchange", () => show((parseInt(location.hash.slice(1), 10) || 1) - 1));
 
 addEventListener("resize", fit);
 new ResizeObserver(fit).observe(document.getElementById("viewport"));
