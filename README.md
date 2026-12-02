@@ -1,6 +1,6 @@
 # Build Your First AI-Assisted Data Pipeline with Fivetran & dbt
 
-The code-along from the DataCamp session. You build a data pipeline for an F1 fantasy league with a coding agent: get to know the [OpenF1](https://openf1.org) API, load it with a Fivetran Connector SDK connector, model it with dbt, then ask the dbt semantic layer who should win **The Charger** (most places gained from starting grid to finish).
+The code-along from the DataCamp session [Build Your First AI-Assisted Data Pipeline with Fivetran & dbt](https://www.datacamp.com/webinars/build-your-first-ai-assisted-data-pipeline-with-fivetran-dbt). You build a data pipeline for an F1 fantasy league with a coding agent: get to know the [OpenF1](https://openf1.org) API, load it with a Fivetran Connector SDK connector, model it with dbt, then ask the dbt semantic layer who should win **The Charger** (most places gained from starting grid to finish).
 
 Everything in Part 1 runs on your laptop, using DuckDB as the database. You don't need any accounts.
 
@@ -30,12 +30,12 @@ Skills give the agent the know-how for each step. The slides say which one each 
 ## Run it
 
 ```sh
-git clone https://github.com/boxysean/dataframed-f1-fivetran-dbt.git
-cd dataframed-f1-fivetran-dbt
+git clone https://github.com/boxysean/datacamp-f1-fivetran-dbt.git
+cd datacamp-f1-fivetran-dbt
 claude        # or open the folder in your coding agent
 ```
 
-Open the slides at [boxysean.github.io/dataframed-f1-fivetran-dbt](https://boxysean.github.io/dataframed-f1-fivetran-dbt/), or open `slides/index.html` in a browser. Each step slide has a prompt: click it (or press C) to copy it, then paste it into your agent. Wait for each step to finish before starting the next.
+Open the slides at [boxysean.github.io/datacamp-f1-fivetran-dbt](https://boxysean.github.io/datacamp-f1-fivetran-dbt/), or open `slides/index.html` in a browser. Each step slide has a prompt: click it (or press C) to copy it, then paste it into your agent. Wait for each step to finish before starting the next.
 
 ## What's in here
 
