@@ -23,7 +23,6 @@ Skills give the agent the know-how for each step. The slides say which one each 
 
 | Skill | Used in | How to get it |
 |---|---|---|
-| `explore-source` | Step 1: get to know the OpenF1 data | Already in this repo, in `.agents/skills/` (Codex, Cursor and Antigravity read it there). `.claude/skills` links to the same folder for Claude Code |
 | Fivetran Connector SDK plugin | Step 2: build and test the connector (`/fivetran-connector-sdk:build-connector`) | In Claude Code: `/plugin marketplace add fivetran/connector_sdk_tools`, then `/plugin install fivetran-connector-sdk@fivetran-connector-sdk-ai`. This repo's `.claude/settings.json` turns it on. Other agents: see [fivetran/connector_sdk_tools](https://github.com/fivetran/connector_sdk_tools) |
 | dbt agent skills | Step 3: model the data. Step 4: query the semantic layer | `npx skills add dbt-labs/dbt-agent-skills` (from [dbt-labs/dbt-agent-skills](https://github.com/dbt-labs/dbt-agent-skills)) |
 
@@ -40,7 +39,6 @@ Open the slides at [boxysean.github.io/datacamp-f1-fivetran-dbt](https://boxysea
 ## What's in here
 
 - `slides/`: the deck. Arrow keys or space to move, N for speaker notes, F for full screen.
-- `.agents/skills/`: the project's own skill (`explore-source`).
 - `in_case_things_go_wrong/`: a known-good OpenF1 connector and dbt project. If a step goes sideways, point your agent at these and carry on.
 
 The connector and the dbt project you build along the way go in `connectors/openf1/` and `dbt/`. They aren't committed here, so you start from a clean slate.
