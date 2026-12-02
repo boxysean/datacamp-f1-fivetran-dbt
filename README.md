@@ -35,7 +35,7 @@ cd dataframed-f1-fivetran-dbt
 claude        # or open the folder in your coding agent
 ```
 
-Open `slides/index.html` in a browser. Each step slide has a prompt: click it (or press C) to copy it, then paste it into your agent. Wait for each step to finish before starting the next.
+Open the slides at [boxysean.github.io/dataframed-f1-fivetran-dbt](https://boxysean.github.io/dataframed-f1-fivetran-dbt/), or open `slides/index.html` in a browser. Each step slide has a prompt: click it (or press C) to copy it, then paste it into your agent. Wait for each step to finish before starting the next.
 
 ## What's in here
 
