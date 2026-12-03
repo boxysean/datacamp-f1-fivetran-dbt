@@ -467,6 +467,26 @@
   .close-pts .n { font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .close-pts .p { font-size: 32px; font-weight: 600; line-height: 1.2; margin-top: 10px; }
   .close-pts .s { font-size: 23px; color: var(--muted); margin-top: 12px; line-height: 1.35; }
+
+  /* Community: second-to-last slide. A logo wall, then three next steps. */
+  .community h2 { margin-bottom: 30px; }
+  .community h2 span { color: var(--dbt); }
+  .wall-label { font-size: 22px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+  .wall > div { height: 96px; display: flex; align-items: center; justify-content: center; gap: 16px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; font-size: 32px; font-weight: 600; }
+  .wall img { height: 46px; }
+  .wall img.jetblue { height: 54px; }
+  .wall img.siemens { height: 36px; }
+  .wall .more { font-size: 26px; font-weight: 400; color: var(--muted); border-style: dashed; }
+  .next { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 40px; }
+  .next > div { background: var(--panel); border: 1px solid var(--line); border-top: 6px solid var(--dbt); border-radius: 16px; padding: 24px 30px 26px; }
+  .next > div:nth-child(2) { border-top-color: var(--amber); }
+  .next > div:nth-child(3) { border-top-color: var(--teal); }
+  .next .n { font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .next .p { font-size: 34px; font-weight: 600; line-height: 1.15; margin-top: 8px; }
+  .next .s { font-size: 23px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+  .next a { display: inline-block; margin-top: 14px; font-size: 24px; font-weight: 600; color: var(--text); text-decoration: none; border-bottom: 2px solid var(--teal); }
   .timeline { display: flex; gap: 0; margin-top: 70px; }
   .tl { flex: 1; border-top: 6px solid var(--line); padding-top: 20px; position: relative; }
   .tl::before { content: ""; position: absolute; top: -15px; left: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--line); }
@@ -989,6 +1009,28 @@ from results group by driver</pre><div class="sl-tag">Governed metrics</div></di
     </div>
   </template>
 
+  <!-- Community: the second-to-last slide (the script moves it after the Part 2 slides). Logos are from the approved customer stories; check them against the Approved Logos list before presenting. -->
+  <section class="slide community" id="community" data-notes="Next steps. This is what sets dbt apart from the transformation tools built into Snowflake, Databricks and Google: it isn't a feature of one platform, it's an open standard with a community behind it. More than 100,000 people in the dbt Community, and data teams at Spotify, JetBlue, Siemens and OpenAI build with it. The same project runs on any of those platforms, and the skill goes with you from job to job. It's also why the agent was so good at it today: there's a huge amount of public dbt code and docs to learn from. Three things to do next: join the Community Slack, come to dbt Summit (it used to be called Coalesce), and run this repo again against your own data.">
+    <div class="kicker">Next steps</div>
+    <h2>Join <span>100,000+</span> people in the dbt Community</h2>
+    <div class="wall-label">Data teams that build with dbt</div>
+    <div class="wall">
+      <div><img src="img/logos/spotify.svg" alt="">Spotify</div>
+      <div><img class="jetblue" src="img/logos/jetblue.svg" alt="JetBlue"></div>
+      <div><img class="siemens" src="img/logos/siemens.svg" alt="Siemens"></div>
+      <div><img src="img/logos/openai.svg" alt="">OpenAI</div>
+      <div><img src="img/logos/docusign.svg" alt="">Docusign</div>
+      <div><img src="img/logos/monzo.svg" alt="">Monzo</div>
+      <div><img src="img/logos/gitlab.svg" alt="">GitLab</div>
+      <div class="more">and thousands more</div>
+    </div>
+    <div class="next">
+      <div><div class="n">Join</div><div class="p">dbt Community Slack</div><div class="s">Ask questions, share what you built, meet people doing the same work</div><a href="https://www.getdbt.com/community" target="_blank" rel="noopener">getdbt.com/community ↗</a></div>
+      <div><div class="n">Meet</div><div class="p">dbt Summit</div><div class="s">The dbt Community's annual conference, formerly Coalesce</div><a href="https://www.getdbt.com/dbt-summit" target="_blank" rel="noopener">getdbt.com/dbt-summit ↗</a></div>
+      <div><div class="n">Build</div><div class="p">This repo, your data</div><div class="s">Run the code-along again, then point it at a source you care about</div><a href="https://github.com/boxysean/datacamp-f1-fivetran-dbt" target="_blank" rel="noopener">github.com/boxysean/<br>datacamp-f1-fivetran-dbt ↗</a></div>
+    </div>
+  </section>
+
   <!-- Closing -->
   <section class="slide close-slide" id="closing" data-notes="Wrap up on the tools, not the story. Fivetran and dbt get you to trusted answers quickly: Fivetran gets the data in, dbt makes it trustworthy. Together they're a framework with everything you need built in: connectors, testing, lineage, docs and a semantic layer, so you're not stitching tools together. And it's the same approach on a laptop with DuckDB as it is at the largest enterprises: start small today, scale without rebuilding.">
     <div class="kicker">Wrapping up</div>
@@ -1072,7 +1114,7 @@ SHOWN.forEach(s => {
 });
 
 // Part 2 slides are written in the HTML; move them after the generated Part 1 steps, just before the closing slide.
-["answer", "context-layer", "predict-done", "part2-intro", "prod-fivetran", "prod-dbt", "part2-done"].forEach(id => stage.insertBefore(document.getElementById(id), closing));
+["answer", "context-layer", "predict-done", "part2-intro", "prod-fivetran", "prod-dbt", "part2-done", "community"].forEach(id => stage.insertBefore(document.getElementById(id), closing));
 
 // Any slide with data-crumb gets the breadcrumb strip for its part (data-part, default 1):
 // done steps faded, the current one highlighted, the rest still to come.
