@@ -6,18 +6,20 @@ Everything in Part 1 runs on your laptop, using DuckDB as the database. You don'
 
 ## What to install
 
+Install the tools first, then the skills.
+
+### Tools
+
 | What | Why | How |
 |---|---|---|
 | A coding agent | Writes and runs the pipeline from the prompts on the slides | [Claude Code](https://docs.claude.com/en/docs/claude-code) (what this was tested on). Codex, Cursor and Antigravity should work too |
 | Python 3.10 to 3.14 | Runs the Fivetran Connector SDK | [python.org](https://www.python.org/downloads/) or your package manager. Check with `python3 --version` |
 | Git | Clones this repo | [git-scm.com](https://git-scm.com/downloads). Check with `git --version` |
 | Node.js | Runs `npx` to install the dbt agent skills | [nodejs.org](https://nodejs.org/). Check with `npx --version` |
-| Fivetran Connector SDK | Runs the connector on your laptop (`fivetran debug`) and deploys it (`fivetran deploy`) | `pip install fivetran-connector-sdk` (step 2 installs it if you skip this) |
+| Fivetran Connector SDK | Runs the connector on your laptop (`fivetran debug`) and deploys it (`fivetran deploy`) | In a virtual environment at the repo root, after you clone it: `python3 -m venv .venv`, then `source .venv/bin/activate`, then `pip install fivetran-connector-sdk`. Check with `fivetran version`. Step 2 sets this up if you skip it |
 | dbt v2 | Builds the dbt project. DuckDB support is built in | macOS and Linux: `curl -fsSL https://public.cdn.getdbt.com/fs/install/install.sh \| sh -s -- --update`, then `exec $SHELL`. Check with `dbt --version` (2.x). Other options: [install dbt](https://docs.getdbt.com/docs/local/install-dbt?version=2) |
 
-Use dbt v2, not dbt-core with the dbt-duckdb adapter.
-
-## Skills
+### Skills
 
 Skills give the agent the know-how for each step. The slides say which one each step uses.
 
